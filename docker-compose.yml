@@ -1,0 +1,30 @@
+services:
+  dashboard:
+    build: .
+    container_name: wattwise-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    environment:
+      - WATTWISE_LOG_LEVEL=INFO
+      - WATTWISE_DEFAULT_CLIENT=MT_309
+    command: ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+
+  api:
+    build: .
+    container_name: wattwise-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    environment:
+      - WATTWISE_LOG_LEVEL=INFO
+      - WATTWISE_DEFAULT_CLIENT=MT_309
+    command: ["uvicorn", "wattwise.api:app", "--host", "0.0.0.0", "--port", "8000"]

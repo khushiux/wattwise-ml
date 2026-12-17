@@ -1,0 +1,9 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": ["src"],
+  "pythonVersion": "3.13",
+  "pythonPlatform": "Windows",
+  "include": ["app.py", "pages", "src", "scripts", "tests"],
+  "exclude": [".venv", "data", "models", "logs", "reports"]
+}
