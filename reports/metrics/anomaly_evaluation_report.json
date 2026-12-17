@@ -1,0 +1,65 @@
+{
+  "primary_client": "MT_309",
+  "configuration": {
+    "residual_mad_z_threshold": 3.5,
+    "isolation_forest_contamination": 0.01,
+    "random_seed": 42,
+    "fit_split": "validation (uncontaminated by test observations)"
+  },
+  "synthetic_benchmark_disclaimer": "Synthetic anomalies were injected with a fixed random seed for controlled evaluation. Performance on injected scenarios does NOT establish equivalent accuracy on real-world equipment faults or electricity theft.",
+  "synthetic_benchmark": {
+    "residual_mad": {
+      "detector": "residual_mad",
+      "precision": 0.2222,
+      "recall": 0.6316,
+      "f1_score": 0.3288,
+      "false_positive_rate": 0.0081,
+      "flagged_count": 216,
+      "injected_count": 76,
+      "scenario_recall": {
+        "spike": 1.0,
+        "drop": 1.0,
+        "persistent_shift": 1.0,
+        "flatline": 0.125
+      }
+    },
+    "isolation_forest": {
+      "detector": "isolation_forest",
+      "precision": 0.1531,
+      "recall": 0.6184,
+      "f1_score": 0.2454,
+      "false_positive_rate": 0.0125,
+      "flagged_count": 307,
+      "injected_count": 76,
+      "scenario_recall": {
+        "spike": 1.0,
+        "drop": 1.0,
+        "persistent_shift": 0.7188,
+        "flatline": 0.375
+      }
+    },
+    "union_mad_or_iforest": {
+      "detector": "union_mad_or_iforest",
+      "precision": 0.139,
+      "recall": 0.7368,
+      "f1_score": 0.2338,
+      "false_positive_rate": 0.0166,
+      "flagged_count": 403,
+      "injected_count": 76,
+      "scenario_recall": {
+        "spike": 1.0,
+        "drop": 1.0,
+        "persistent_shift": 1.0,
+        "flatline": 0.375
+      }
+    }
+  },
+  "real_held_out_test_monitoring": {
+    "n_observations": 20938,
+    "residual_mad_flagged_count": 168,
+    "residual_mad_flagged_pct": 0.802,
+    "isolation_forest_flagged_count": 223,
+    "isolation_forest_flagged_pct": 1.065,
+    "note": "Flagged observations indicate statistical unusualness requiring domain investigation."
+  }
+}

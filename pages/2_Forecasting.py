@@ -22,6 +22,7 @@ from wattwise.dashboard.helpers import (
     get_client_series_df,
     get_config,
     load_cached_panel,
+    resolve_panel_cache_path,
 )
 from wattwise.explainability.shap_explainer import explain_single_prediction
 from wattwise.forecasting.predict import load_model_artifact, predict_recursive_horizon
@@ -37,11 +38,11 @@ def main() -> None:
     )
 
     config = get_config()
-    cache_path = config.data_processed_dir / "panel_cohort.parquet"
-    panel_df = load_cached_panel(str(cache_path))
+    cache_path, _ = resolve_panel_cache_path(config)
+    panel_df = load_cached_panel(str(cache_path)) if cache_path else None
     clients = get_available_clients(panel_df)
 
-    if not clients:
+    if cache_path is None or not clients:
         st.warning("No preprocessed data cache found. Run `python scripts/prepare_data.py` first.")
         return
 

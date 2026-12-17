@@ -122,9 +122,19 @@ def _load_panel_cached(parquet_path_str: str) -> pd.DataFrame:
     return df
 
 
+def _resolve_cache_file(cfg: WattWiseConfig):
+    full_cache = cfg.data_processed_dir / "panel_cohort.parquet"
+    if full_cache.exists():
+        return full_cache
+    sample_cache = cfg.data_sample_dir / "demo_cohort.parquet"
+    if sample_cache.exists():
+        return sample_cache
+    return None
+
+
 def _get_panel_df(cfg: WattWiseConfig) -> pd.DataFrame:
-    cache_path = cfg.data_processed_dir / "panel_cohort.parquet"
-    if not cache_path.exists():
+    cache_path = _resolve_cache_file(cfg)
+    if cache_path is None:
         raise HTTPException(
             status_code=503,
             detail="Preprocessed cohort cache not found. Run `python scripts/prepare_data.py` first.",
@@ -136,9 +146,9 @@ def _get_panel_df(cfg: WattWiseConfig) -> pd.DataFrame:
 def health_check() -> HealthResponse:
     """Report service status, cached client count, and available model artifacts."""
     cfg = get_app_config()
-    cache_path = cfg.data_processed_dir / "panel_cohort.parquet"
+    cache_path = _resolve_cache_file(cfg)
     n_clients = 0
-    if cache_path.exists():
+    if cache_path is not None:
         panel = _load_panel_cached(str(cache_path))
         n_clients = int(panel["client_id"].nunique())
     n_models = (

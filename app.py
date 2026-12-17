@@ -19,6 +19,7 @@ from wattwise.dashboard.helpers import (
     get_config,
     load_cached_panel,
     read_json_if_exists,
+    resolve_panel_cache_path,
 )
 
 
@@ -39,22 +40,29 @@ def main() -> None:
 
     manifest = read_json_if_exists(config.data_raw_dir / "dataset_manifest.json")
     validation = read_json_if_exists(config.metrics_dir / "data_validation_report.json")
-    cache_path = config.data_processed_dir / "panel_cohort.parquet"
-    panel_df = load_cached_panel(str(cache_path))
+    cache_path, is_sample_subset = resolve_panel_cache_path(config)
+    panel_df = load_cached_panel(str(cache_path)) if cache_path else None
     clients = get_available_clients(panel_df)
 
     st.markdown("### Dataset Source & Workspace Status")
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Dataset Source", "UCI ID 321 (CC BY 4.0)" if manifest else "Not Acquired")
+    col1.metric("Dataset Source", "UCI ID 321 (CC BY 4.0)" if (manifest or validation) else "Not Acquired")
     col2.metric(
         "Raw Grid Dimensions",
         f"{validation['n_rows']:,} × {validation['n_clients']}" if validation else "Not Validated",
     )
-    col3.metric("Preprocessed Cohort", f"{len(clients)} clients" if clients else "0 clients")
+    cohort_label = f"{len(clients)} clients (hosted sample)" if is_sample_subset else f"{len(clients)} clients"
+    col3.metric("Preprocessed Cohort", cohort_label if clients else "0 clients")
     model_files = [
         p for p in config.models_dir.iterdir() if p.is_file() and p.suffix == ".joblib"
     ]
     col4.metric("Trained Model Artifacts", len(model_files))
+
+    if is_sample_subset:
+        st.caption(
+            "Running on the lightweight hosted subset (`data/sample/demo_cohort.parquet`, 5 real UCI clients). "
+            "Run `python scripts/prepare_data.py` locally to inspect the full 21-client cohort."
+        )
 
     if panel_df is None or not clients:
         st.warning(

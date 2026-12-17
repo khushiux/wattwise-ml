@@ -9,6 +9,8 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from wattwise.config import load_config
+from wattwise.dashboard.helpers import resolve_panel_cache_path
 from wattwise.data.features import build_forecasting_features, get_feature_columns
 from wattwise.data.preprocessing import preprocess_panel, split_chronological
 from wattwise.explainability.shap_explainer import explain_single_prediction
@@ -106,3 +108,21 @@ def test_full_end_to_end_pipeline_integration(tmp_path: Path) -> None:
     assert len(split.test) >= 60
     expl = explain_single_prediction(model_obj, split.test[f_cols].iloc[[0]])
     assert len(expl.contributions) > 0
+
+
+def test_resolve_panel_cache_falls_back_to_sample(tmp_path: Path, monkeypatch) -> None:
+    """Verify dashboard cache resolver falls back to data/sample/demo_cohort.parquet."""
+    proc_dir = tmp_path / "processed"
+    sample_dir = tmp_path / "sample"
+    proc_dir.mkdir()
+    sample_dir.mkdir()
+    sample_file = sample_dir / "demo_cohort.parquet"
+    sample_file.write_bytes(b"placeholder")
+
+    monkeypatch.setenv("WATTWISE_DATA_PROCESSED_DIR", str(proc_dir))
+    monkeypatch.setenv("WATTWISE_DATA_SAMPLE_DIR", str(sample_dir))
+    cfg = load_config(load_env_file=False)
+
+    resolved, is_sample = resolve_panel_cache_path(cfg)
+    assert resolved == sample_file.resolve()
+    assert is_sample is True

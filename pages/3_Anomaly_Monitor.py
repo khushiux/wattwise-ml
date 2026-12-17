@@ -17,6 +17,7 @@ from wattwise.dashboard.helpers import (
     get_available_clients,
     get_config,
     load_cached_panel,
+    resolve_panel_cache_path,
     run_client_anomaly_scoring,
 )
 from wattwise.explainability.anomaly_explanation import build_anomaly_alert_table
@@ -32,11 +33,11 @@ def main() -> None:
     )
 
     config = get_config()
-    cache_path = config.data_processed_dir / "panel_cohort.parquet"
-    panel_df = load_cached_panel(str(cache_path))
+    cache_path, _ = resolve_panel_cache_path(config)
+    panel_df = load_cached_panel(str(cache_path)) if cache_path else None
     clients = get_available_clients(panel_df)
 
-    if not clients:
+    if cache_path is None or not clients:
         st.warning("No preprocessed cohort cache found. Run `python scripts/prepare_data.py` first.")
         return
 

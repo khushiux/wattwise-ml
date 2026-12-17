@@ -1,0 +1,114 @@
+{
+  "primary_client": "MT_309",
+  "alpha": 0.1,
+  "target_coverage_pct": 90.0,
+  "split_conformal": {
+    "radius_kw": 26.5144,
+    "val": {
+      "method": "split_conformal",
+      "target_coverage_pct": 90.0,
+      "empirical_coverage_pct": 90.01,
+      "coverage_gap_pct": 0.01,
+      "average_width_kw": 53.0287,
+      "median_width_kw": 53.0287,
+      "winkler_score": 74.3208
+    },
+    "test": {
+      "method": "split_conformal",
+      "target_coverage_pct": 90.0,
+      "empirical_coverage_pct": 90.33,
+      "coverage_gap_pct": 0.33,
+      "average_width_kw": 53.0287,
+      "median_width_kw": 53.0287,
+      "winkler_score": 74.6864
+    }
+  },
+  "cqr_lgbm": {
+    "q_hat_kw": 4.0615,
+    "val": {
+      "method": "cqr_lgbm",
+      "target_coverage_pct": 90.0,
+      "empirical_coverage_pct": 90.01,
+      "coverage_gap_pct": 0.01,
+      "average_width_kw": 57.3958,
+      "median_width_kw": 56.6411,
+      "winkler_score": 72.4663
+    },
+    "test": {
+      "method": "cqr_lgbm",
+      "target_coverage_pct": 90.0,
+      "empirical_coverage_pct": 93.62,
+      "coverage_gap_pct": 3.62,
+      "average_width_kw": 61.6789,
+      "median_width_kw": 61.2969,
+      "winkler_score": 72.0354
+    }
+  },
+  "aci_online": {
+    "gamma": 0.02,
+    "window": 672,
+    "final_alpha_t": 0.173,
+    "test": {
+      "method": "aci_online",
+      "target_coverage_pct": 90.0,
+      "empirical_coverage_pct": 89.98,
+      "coverage_gap_pct": -0.02,
+      "average_width_kw": 52.8386,
+      "median_width_kw": 51.2574,
+      "winkler_score": 74.6725
+    }
+  },
+  "multistep_backtest_origins": 24,
+  "multistep_summary": [
+    {
+      "horizon_step": 1,
+      "horizon_minutes": 15,
+      "recursive_mae_kw": 13.0935,
+      "recursive_rmse_kw": 15.5978,
+      "direct_mae_kw": 13.0935,
+      "direct_rmse_kw": 15.5978,
+      "seasonal_naive_24h_mae_kw": 16.1062,
+      "seasonal_naive_24h_rmse_kw": 23.0101
+    },
+    {
+      "horizon_step": 4,
+      "horizon_minutes": 60,
+      "recursive_mae_kw": 13.2236,
+      "recursive_rmse_kw": 15.9979,
+      "direct_mae_kw": 13.5261,
+      "direct_rmse_kw": 16.1586,
+      "seasonal_naive_24h_mae_kw": 21.6205,
+      "seasonal_naive_24h_rmse_kw": 29.713
+    },
+    {
+      "horizon_step": 24,
+      "horizon_minutes": 360,
+      "recursive_mae_kw": 14.9547,
+      "recursive_rmse_kw": 19.5126,
+      "direct_mae_kw": 19.3368,
+      "direct_rmse_kw": 25.0921,
+      "seasonal_naive_24h_mae_kw": 18.5494,
+      "seasonal_naive_24h_rmse_kw": 26.0868
+    },
+    {
+      "horizon_step": 48,
+      "horizon_minutes": 720,
+      "recursive_mae_kw": 24.8648,
+      "recursive_rmse_kw": 34.4925,
+      "direct_mae_kw": 26.6948,
+      "direct_rmse_kw": 35.1336,
+      "seasonal_naive_24h_mae_kw": 23.54,
+      "seasonal_naive_24h_rmse_kw": 34.8459
+    },
+    {
+      "horizon_step": 96,
+      "horizon_minutes": 1440,
+      "recursive_mae_kw": 15.5259,
+      "recursive_rmse_kw": 19.4403,
+      "direct_mae_kw": 18.3025,
+      "direct_rmse_kw": 23.5363,
+      "seasonal_naive_24h_mae_kw": 15.2321,
+      "seasonal_naive_24h_rmse_kw": 18.51
+    }
+  ]
+}

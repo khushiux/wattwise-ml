@@ -1,0 +1,264 @@
+{
+  "primary_client": "MT_309",
+  "observed_clients": [
+    "MT_003",
+    "MT_033",
+    "MT_071",
+    "MT_104",
+    "MT_123",
+    "MT_161",
+    "MT_168",
+    "MT_198",
+    "MT_200",
+    "MT_239",
+    "MT_244",
+    "MT_264",
+    "MT_274",
+    "MT_284",
+    "MT_290",
+    "MT_309",
+    "MT_319",
+    "MT_362"
+  ],
+  "unseen_clients": [
+    "MT_026",
+    "MT_237",
+    "MT_334"
+  ],
+  "split_dates": {
+    "train": "2011-01-08T00:15:00 to 2013-10-21T19:00:00",
+    "val": "2013-10-21T19:15:00 to 2014-05-27T21:30:00",
+    "test": "2014-05-27T21:45:00 to 2015-01-01T00:00:00",
+    "n_train": 97708,
+    "n_val": 20938,
+    "n_test": 20938
+  },
+  "best_model_by_val_rmse": "global_panel_lightgbm",
+  "validation_comparison": {
+    "persistence": {
+      "mae_kw": 15.7918,
+      "rmse_kw": 21.877,
+      "wmape_pct": 8.0287,
+      "nrmse_pct": 11.1224,
+      "mase_24h": 0.8037
+    },
+    "seasonal_naive_24h": {
+      "mae_kw": 19.6492,
+      "rmse_kw": 27.2358,
+      "wmape_pct": 9.9898,
+      "nrmse_pct": 13.8469,
+      "mase_24h": 1.0
+    },
+    "seasonal_naive_7d": {
+      "mae_kw": 21.1384,
+      "rmse_kw": 28.6696,
+      "wmape_pct": 10.7469,
+      "nrmse_pct": 14.5759,
+      "mase_24h": 1.0758
+    },
+    "local_ridge": {
+      "mae_kw": 13.4061,
+      "rmse_kw": 18.2482,
+      "wmape_pct": 6.8158,
+      "nrmse_pct": 9.2775,
+      "mase_24h": 0.6823
+    },
+    "local_lightgbm": {
+      "mae_kw": 12.8952,
+      "rmse_kw": 17.1622,
+      "wmape_pct": 6.556,
+      "nrmse_pct": 8.7254,
+      "mase_24h": 0.6563
+    },
+    "local_xgboost": {
+      "mae_kw": 12.9301,
+      "rmse_kw": 17.1687,
+      "wmape_pct": 6.5738,
+      "nrmse_pct": 8.7287,
+      "mase_24h": 0.658
+    },
+    "local_ridge_lgbm_hybrid": {
+      "mae_kw": 12.8418,
+      "rmse_kw": 17.2202,
+      "wmape_pct": 6.5289,
+      "nrmse_pct": 8.7549,
+      "mase_24h": 0.6536
+    },
+    "global_panel_lightgbm": {
+      "mae_kw": 12.5543,
+      "rmse_kw": 16.963,
+      "wmape_pct": 6.3827,
+      "nrmse_pct": 8.6241,
+      "mase_24h": 0.6389
+    }
+  },
+  "test_comparison": {
+    "persistence": {
+      "mae_kw": 14.9177,
+      "rmse_kw": 21.4208,
+      "wmape_pct": 6.7143,
+      "nrmse_pct": 9.6412,
+      "mase_24h": 0.8009
+    },
+    "seasonal_naive_24h": {
+      "mae_kw": 18.6265,
+      "rmse_kw": 26.0022,
+      "wmape_pct": 8.3835,
+      "nrmse_pct": 11.7032,
+      "mase_24h": 1.0
+    },
+    "seasonal_naive_7d": {
+      "mae_kw": 20.468,
+      "rmse_kw": 27.8404,
+      "wmape_pct": 9.2124,
+      "nrmse_pct": 12.5306,
+      "mase_24h": 1.0989
+    },
+    "local_ridge": {
+      "mae_kw": 12.8722,
+      "rmse_kw": 17.6507,
+      "wmape_pct": 5.7936,
+      "nrmse_pct": 7.9444,
+      "mase_24h": 0.6911
+    },
+    "local_lightgbm": {
+      "mae_kw": 12.4598,
+      "rmse_kw": 16.989,
+      "wmape_pct": 5.608,
+      "nrmse_pct": 7.6465,
+      "mase_24h": 0.6689
+    },
+    "local_xgboost": {
+      "mae_kw": 12.4461,
+      "rmse_kw": 16.9678,
+      "wmape_pct": 5.6018,
+      "nrmse_pct": 7.637,
+      "mase_24h": 0.6682
+    },
+    "local_ridge_lgbm_hybrid": {
+      "mae_kw": 12.3428,
+      "rmse_kw": 16.8313,
+      "wmape_pct": 5.5553,
+      "nrmse_pct": 7.5756,
+      "mase_24h": 0.6626
+    },
+    "global_panel_lightgbm": {
+      "mae_kw": 12.0052,
+      "rmse_kw": 16.4451,
+      "wmape_pct": 5.4034,
+      "nrmse_pct": 7.4017,
+      "mase_24h": 0.6445
+    }
+  },
+  "direct_horizon_comparison": {
+    "h_1": {
+      "val": {
+        "mae_kw": 12.8952,
+        "rmse_kw": 17.1622,
+        "wmape_pct": 6.556,
+        "nrmse_pct": 8.7254,
+        "mase_24h": 0.6563
+      },
+      "test": {
+        "mae_kw": 12.4598,
+        "rmse_kw": 16.989,
+        "wmape_pct": 5.608,
+        "nrmse_pct": 7.6465,
+        "mase_24h": 0.6689
+      }
+    },
+    "h_4": {
+      "val": {
+        "mae_kw": 16.4266,
+        "rmse_kw": 21.4969,
+        "wmape_pct": 8.3516,
+        "nrmse_pct": 10.9293
+      },
+      "test": {
+        "mae_kw": 15.4192,
+        "rmse_kw": 20.6307,
+        "wmape_pct": 6.94,
+        "nrmse_pct": 9.2856
+      }
+    },
+    "h_24": {
+      "val": {
+        "mae_kw": 20.7241,
+        "rmse_kw": 26.2665,
+        "wmape_pct": 10.5372,
+        "nrmse_pct": 13.3552
+      },
+      "test": {
+        "mae_kw": 18.0371,
+        "rmse_kw": 23.8111,
+        "wmape_pct": 8.1183,
+        "nrmse_pct": 10.7171
+      }
+    },
+    "h_48": {
+      "val": {
+        "mae_kw": 21.5903,
+        "rmse_kw": 27.1391,
+        "wmape_pct": 10.9783,
+        "nrmse_pct": 13.7998
+      },
+      "test": {
+        "mae_kw": 18.6548,
+        "rmse_kw": 24.5805,
+        "wmape_pct": 8.3961,
+        "nrmse_pct": 11.0632
+      }
+    },
+    "h_96": {
+      "val": {
+        "mae_kw": 18.5915,
+        "rmse_kw": 24.0336,
+        "wmape_pct": 9.4534,
+        "nrmse_pct": 12.2206
+      },
+      "test": {
+        "mae_kw": 16.6124,
+        "rmse_kw": 22.211,
+        "wmape_pct": 7.4759,
+        "nrmse_pct": 9.9954
+      }
+    }
+  },
+  "panel_observed_test_overall": {
+    "mae_kw": 141.5478,
+    "rmse_kw": 1062.5323,
+    "wmape_pct": 5.0064,
+    "nrmse_pct": 37.5805
+  },
+  "panel_unseen_clients_test": {
+    "MT_026": {
+      "mae_kw": 1.9002,
+      "rmse_kw": 2.6234,
+      "wmape_pct": 8.8778,
+      "nrmse_pct": 12.2561
+    },
+    "MT_237": {
+      "mae_kw": 3.3186,
+      "rmse_kw": 4.6702,
+      "wmape_pct": 3.8349,
+      "nrmse_pct": 5.3968
+    },
+    "MT_334": {
+      "mae_kw": 3.4466,
+      "rmse_kw": 5.8718,
+      "wmape_pct": 4.5939,
+      "nrmse_pct": 7.8264
+    }
+  },
+  "saved_artifacts": {
+    "local_ridge": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\local_ridge_MT_309.joblib",
+    "local_lightgbm": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\local_lightgbm_MT_309.joblib",
+    "local_xgboost": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\local_xgboost_MT_309.joblib",
+    "local_ridge_lgbm_hybrid": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\local_ridge_lgbm_hybrid_MT_309.joblib",
+    "direct_lightgbm_h4": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\direct_lightgbm_MT_309_h4.joblib",
+    "direct_lightgbm_h24": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\direct_lightgbm_MT_309_h24.joblib",
+    "direct_lightgbm_h48": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\direct_lightgbm_MT_309_h48.joblib",
+    "direct_lightgbm_h96": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\direct_lightgbm_MT_309_h96.joblib",
+    "global_panel_lightgbm": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\models\\global_panel_lightgbm.joblib"
+  }
+}

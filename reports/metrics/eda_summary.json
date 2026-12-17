@@ -1,0 +1,61 @@
+{
+  "n_rows": 140256,
+  "n_clients": 370,
+  "start_timestamp": "2011-01-01T00:15:00",
+  "end_timestamp": "2015-01-01T00:00:00",
+  "total_missing_cells": 0,
+  "negative_value_count": 0,
+  "overall_zero_pct": 20.1511,
+  "clients_with_leading_zeros": 212,
+  "clients_active_from_start": 158,
+  "clients_near_constant_iqr_zero": 20,
+  "client_mean_min_kw": 0.8181,
+  "client_mean_median_kw": 106.6944,
+  "client_mean_max_kw": 37607.9875,
+  "representative_clients": {
+    "full_history_median_scale": "MT_309",
+    "high_scale": "MT_196",
+    "late_starter": "MT_178",
+    "high_active_zero_rate": "MT_347"
+  },
+  "representative_acf": {
+    "full_history_median_scale": {
+      "lag_1": 0.9115,
+      "lag_4": 0.8139,
+      "lag_96": 0.8741,
+      "lag_672": 0.859
+    },
+    "high_scale": {
+      "lag_1": 0.9786,
+      "lag_4": 0.9217,
+      "lag_96": 0.9407,
+      "lag_672": 0.9268
+    },
+    "late_starter": {
+      "lag_1": 0.9974,
+      "lag_4": 0.989,
+      "lag_96": 0.9835,
+      "lag_672": 0.9604
+    },
+    "high_active_zero_rate": {
+      "lag_1": 0.6217,
+      "lag_4": 0.6167,
+      "lag_96": 0.5451,
+      "lag_672": 0.4603
+    }
+  },
+  "yearly_portfolio_mean_kw": {
+    "2011": 122716.73,
+    "2012": 212317.43,
+    "2013": 222736.77,
+    "2014": 224410.87,
+    "2015": 124214.2
+  },
+  "yearly_mean_active_clients": {
+    "2011": 158.43,
+    "2012": 322.93,
+    "2013": 337.15,
+    "2014": 363.17,
+    "2015": 367.0
+  }
+}

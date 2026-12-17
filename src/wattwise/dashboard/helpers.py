@@ -40,6 +40,17 @@ def read_json_if_exists(path: Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def resolve_panel_cache_path(config: WattWiseConfig) -> tuple[Path | None, bool]:
+    """Return (parquet_path, is_sample_subset), preferring full processed cohort."""
+    full_cache = config.data_processed_dir / "panel_cohort.parquet"
+    if full_cache.exists():
+        return full_cache, False
+    sample_cache = config.data_sample_dir / "demo_cohort.parquet"
+    if sample_cache.exists():
+        return sample_cache, True
+    return None, False
+
+
 @st.cache_data(show_spinner=False)
 def load_cached_panel(parquet_path_str: str) -> pd.DataFrame | None:
     """Load preprocessed cohort Parquet cache once per session."""

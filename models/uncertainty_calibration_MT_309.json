@@ -1,0 +1,16 @@
+{
+  "client_id": "MT_309",
+  "alpha": 0.1,
+  "target_coverage_pct": 90.0,
+  "cqr_q_hat_kw": 4.061514,
+  "split_conformal_radius_kw": 26.514354,
+  "validation_cqr_metrics": {
+    "method": "cqr_lgbm",
+    "target_coverage_pct": 90.0,
+    "empirical_coverage_pct": 90.01,
+    "coverage_gap_pct": 0.01,
+    "average_width_kw": 57.3958,
+    "median_width_kw": 56.6411,
+    "winkler_score": 72.4663
+  }
+}

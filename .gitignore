@@ -19,23 +19,37 @@ dist/
 .env
 .env.local
 
-# Raw, processed, and large generated data (keep small synthetic fixtures only if explicitly tracked)
+# Raw and large processed datasets (keep compact hosted sample subset only)
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/sample/demo_cohort.parquet
 
-# Trained model binaries & artifacts
+# Trained model binaries (keep explicitly permitted lightweight hosted models only)
 models/*
 !models/.gitkeep
+!models/local_lightgbm_MT_309.joblib
+!models/local_lightgbm_MT_309_metadata.json
+!models/global_panel_lightgbm.joblib
+!models/global_panel_lightgbm_metadata.json
+!models/cqr_lgbm_lower_MT_309.joblib
+!models/cqr_lgbm_lower_MT_309_metadata.json
+!models/cqr_lgbm_upper_MT_309.joblib
+!models/cqr_lgbm_upper_MT_309_metadata.json
+!models/uncertainty_calibration_MT_309.json
+!models/anomaly_residual_mad_MT_309.joblib
+!models/anomaly_iforest_MT_309.joblib
 
-# Logs & generated reports
+# Logs & generated figures (keep lightweight evaluation JSON/CSV summaries)
 logs/*
 !logs/.gitkeep
 reports/figures/*
 !reports/figures/.gitkeep
 reports/metrics/*
 !reports/metrics/.gitkeep
+!reports/metrics/*.json
+!reports/metrics/*.csv
 
 # OS & editor files
 .DS_Store

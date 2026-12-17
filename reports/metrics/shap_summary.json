@@ -1,0 +1,174 @@
+{
+  "model_label": "local_lightgbm_MT_309",
+  "sample_size": 1000,
+  "base_value": 228.1817,
+  "global_importance": [
+    {
+      "feature": "lag_96",
+      "mean_abs_shap": 12.482687725227759
+    },
+    {
+      "feature": "lag_1",
+      "mean_abs_shap": 12.417185402441993
+    },
+    {
+      "feature": "roll_mean_4",
+      "mean_abs_shap": 9.533997743162564
+    },
+    {
+      "feature": "lag_672",
+      "mean_abs_shap": 6.833732073862688
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 4.200917172719908
+    },
+    {
+      "feature": "lag_192",
+      "mean_abs_shap": 4.060709826909625
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 1.9261733372413095
+    },
+    {
+      "feature": "ewm_mean_16",
+      "mean_abs_shap": 1.8721063830329472
+    },
+    {
+      "feature": "lag_8",
+      "mean_abs_shap": 1.72408580150326
+    },
+    {
+      "feature": "roll_mean_96",
+      "mean_abs_shap": 1.4147122993278325
+    },
+    {
+      "feature": "diff_lag1_lag2",
+      "mean_abs_shap": 0.8874339927071403
+    },
+    {
+      "feature": "minute",
+      "mean_abs_shap": 0.8728067209447548
+    },
+    {
+      "feature": "lag_2",
+      "mean_abs_shap": 0.7940344245911551
+    },
+    {
+      "feature": "hour",
+      "mean_abs_shap": 0.5593761522022749
+    },
+    {
+      "feature": "doy_cos",
+      "mean_abs_shap": 0.4674354917913319
+    }
+  ],
+  "regime_comparison": [
+    {
+      "feature": "lag_96",
+      "peak_mean_abs_shap": 9.913628233881278,
+      "offpeak_mean_abs_shap": 18.55932048768956,
+      "overall_mean_abs_shap": 12.482687725227759
+    },
+    {
+      "feature": "lag_1",
+      "peak_mean_abs_shap": 9.52563141605084,
+      "offpeak_mean_abs_shap": 19.973647847665262,
+      "overall_mean_abs_shap": 12.417185402441993
+    },
+    {
+      "feature": "roll_mean_4",
+      "peak_mean_abs_shap": 7.004696617323187,
+      "offpeak_mean_abs_shap": 15.82244857113248,
+      "overall_mean_abs_shap": 9.533997743162564
+    },
+    {
+      "feature": "lag_672",
+      "peak_mean_abs_shap": 5.558981788475872,
+      "offpeak_mean_abs_shap": 10.026652466788779,
+      "overall_mean_abs_shap": 6.833732073862688
+    },
+    {
+      "feature": "hour_cos",
+      "peak_mean_abs_shap": 3.7151333181145185,
+      "offpeak_mean_abs_shap": 4.285392375054514,
+      "overall_mean_abs_shap": 4.200917172719908
+    },
+    {
+      "feature": "lag_192",
+      "peak_mean_abs_shap": 3.338119803998964,
+      "offpeak_mean_abs_shap": 5.6560472157736,
+      "overall_mean_abs_shap": 4.060709826909625
+    },
+    {
+      "feature": "hour_sin",
+      "peak_mean_abs_shap": 1.9113195681303705,
+      "offpeak_mean_abs_shap": 2.295424766897261,
+      "overall_mean_abs_shap": 1.9261733372413095
+    },
+    {
+      "feature": "ewm_mean_16",
+      "peak_mean_abs_shap": 1.5702966278572543,
+      "offpeak_mean_abs_shap": 2.2842433663970882,
+      "overall_mean_abs_shap": 1.8721063830329472
+    },
+    {
+      "feature": "lag_8",
+      "peak_mean_abs_shap": 1.2105953822957727,
+      "offpeak_mean_abs_shap": 2.3602037734920676,
+      "overall_mean_abs_shap": 1.72408580150326
+    },
+    {
+      "feature": "roll_mean_96",
+      "peak_mean_abs_shap": 1.4823974672216191,
+      "offpeak_mean_abs_shap": 1.3419363767700536,
+      "overall_mean_abs_shap": 1.4147122993278325
+    }
+  ],
+  "sample_local_explanation": {
+    "base_value": 228.1817,
+    "predicted_value": 221.9687,
+    "contributions": [
+      {
+        "feature": "lag_1",
+        "feature_value": 231.9583,
+        "shap_value": -4.2327,
+        "abs_shap": 4.2327
+      },
+      {
+        "feature": "hour_cos",
+        "feature_value": 0.8315,
+        "shap_value": -3.8227,
+        "abs_shap": 3.8227
+      },
+      {
+        "feature": "lag_96",
+        "feature_value": 222.2953,
+        "shap_value": 3.7806,
+        "abs_shap": 3.7806
+      },
+      {
+        "feature": "lag_672",
+        "feature_value": 223.9005,
+        "shap_value": 2.2787,
+        "abs_shap": 2.2787
+      },
+      {
+        "feature": "hour_sin",
+        "feature_value": -0.5556,
+        "shap_value": -2.1074,
+        "abs_shap": 2.1074
+      },
+      {
+        "feature": "roll_mean_96",
+        "feature_value": 196.8008,
+        "shap_value": -1.9536,
+        "abs_shap": 1.9536
+      }
+    ],
+    "narrative_summary": "Starting from model baseline 228.18, the prediction moved to 221.97. Top statistical drivers: lag_1=231.96 (-4.23), hour_cos=0.83 (-3.82), lag_96=222.30 (+3.78).",
+    "disclaimer": "Feature attributions (SHAP values) measure how each input feature shifted this model's statistical prediction relative to its baseline; they do not establish physical causation or equipment behavior."
+  },
+  "disclaimer": "Feature attributions (SHAP values) measure how each input feature shifted this model's statistical prediction relative to its baseline; they do not establish physical causation or equipment behavior."
+}

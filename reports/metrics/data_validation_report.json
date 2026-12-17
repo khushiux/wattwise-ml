@@ -1,0 +1,25 @@
+{
+  "source_path": "C:\\Users\\khush\\OneDrive\\Desktop\\RESUME\\wattwise-ml\\data\\raw\\LD2011_2014.txt",
+  "is_valid_structure": true,
+  "n_rows": 140256,
+  "n_clients": 370,
+  "start_timestamp": "2011-01-01T00:15:00",
+  "end_timestamp": "2015-01-01T00:00:00",
+  "expected_frequency": "15min",
+  "is_monotonic_increasing": true,
+  "non_monotonic_steps": 0,
+  "duplicate_timestamps": 0,
+  "interval_counts_seconds": {
+    "900": 140255
+  },
+  "missing_gap_intervals": 0,
+  "total_missing_cells": 0,
+  "missing_cell_pct": 0.0,
+  "clients_with_any_missing": 0,
+  "negative_value_count": 0,
+  "zero_value_count": 10457342,
+  "zero_value_pct": 20.1511,
+  "constant_clients": [],
+  "all_zero_clients": [],
+  "warnings": []
+}
